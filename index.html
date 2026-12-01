@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BeyondScreen · A seat at the table</title>
+<meta name="description" content="An interactive Sunday dinner. Grandma Rosa joins from across town through BeyondScreen, a small table robot that holds her phone, turns to whoever is talking, raises a hand and joins the toast.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div id="loader">
+  <div class="loader-inner">
+    <div class="brand-lg">BeyondScreen</div>
+    <div class="loader-sub">Setting the table…</div>
+    <div class="bar"><i id="loadbar"></i></div>
+  </div>
+</div>
+
+<header id="top">
+  <div class="brand">
+    <span class="logo-dot"></span>
+    <div>
+      <div class="brand-name">BeyondScreen</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="playStory" class="btn primary"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Play the story</span></button>
+    <div class="seg" id="views">
+      <button data-view="table" class="on">Table</button>
+      <button data-view="seat">Rosa's seat</button>
+      <button data-view="robot">Close-up</button>
+    </div>
+    <button id="mute" class="btn icon" title="Sound"><svg viewBox="0 0 24 24" id="muteIcon"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<div id="labels"></div>
+
+<div id="storyCap" class="story-cap"></div>
+
+<!-- Bottom-left: across town + family phone -->
+<section id="dock">
+  <div class="card room-card">
+    <div class="card-h"><span class="pin"></span>Rosa, at home</div>
+    <div class="hole" id="roomHole"></div>
+  </div>
+  <div class="card family-card">
+    <div class="card-h"><span class="pin sage"></span>Family's phone</div>
+    <div class="fam-body">
+      <button id="ready" class="btn big sage">We're ready</button>
+      <button id="cake" class="btn big ghost" disabled>Bring out the cake</button>
+    </div>
+  </div>
+</section>
+
+<!-- Right: Rosa's tablet -->
+<aside id="panel">
+  <div class="panel-h">
+    <div class="eyebrow">Rosa's tablet</div>
+  </div>
+  <div class="tablet">
+    <div class="hole" id="tabletHole"></div>
+  </div>
+
+  <div class="ctrl" id="ctrl">
+    <div class="ctrl-row">
+      <div class="ctrl-label">Look at</div>
+      <div class="faces" id="faces">
+        <button data-look="Daniel" style="--c:#c8765a"><b>D</b><span>Daniel</span></button>
+        <button data-look="Mira" style="--c:#8fa98a"><b>M</b><span>Mira</span></button>
+        <button data-look="Ava" style="--c:#e2b64c"><b>A</b><span>Ava</span></button>
+        <button data-look="Leo" style="--c:#4d6185"><b>L</b><span>Leo</span></button>
+        <button data-look="all" style="--c:#9a8f86"><b><svg viewBox="0 0 24 24"><circle cx="7" cy="10" r="2.5"/><circle cx="17" cy="10" r="2.5"/><circle cx="12" cy="8" r="2.8"/><path d="M2 19c0-3 2.5-5 5-5s5 2 5 5zm10 0c0-3 2.5-5 5-5s5 2 5 5z"/></svg></b><span>Everyone</span></button>
+      </div>
+    </div>
+    <div class="acts">
+      <button data-act="raise"><svg viewBox="0 0 24 24"><path d="M9 21v-7.5L6.2 10.6a1.6 1.6 0 0 1 2.3-2.2L10 10V4.5a1.5 1.5 0 0 1 3 0V9V3.5a1.5 1.5 0 0 1 3 0V9.5V5a1.5 1.5 0 0 1 3 0v9c0 4-2.5 7-6 7z"/></svg>Raise hand</button>
+      <button data-act="wave"><svg viewBox="0 0 24 24"><path d="M7 13V7.5a1.4 1.4 0 0 1 2.8 0V11V4.8a1.4 1.4 0 0 1 2.8 0V11V5.6a1.4 1.4 0 0 1 2.8 0V12V8a1.4 1.4 0 0 1 2.8 0v6c0 4.4-3 7.5-7 7.5-3 0-4.6-1.5-6.4-4.2L3.5 13.6a1.5 1.5 0 0 1 2.4-1.7z"/><path d="M3 6.5Q4 3.5 7 2.5M19.5 2.5q2.5 1.2 3 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Wave</button>
+      <button data-act="nod"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M5 22c0-4 3-7 7-7s7 3 7 7z"/><path d="M20.5 4v6m0 0l-2-2m2 2l2-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Nod</button>
+      <button data-act="toast"><svg viewBox="0 0 24 24"><path d="M5 3h6l-.6 5.5A2.4 2.4 0 0 1 8 10.7 2.4 2.4 0 0 1 5.6 8.5zM8 10.7V18m-2.5 0h5M13 3h6l-.6 5.5a2.4 2.4 0 0 1-2.4 2.2 2.4 2.4 0 0 1-2.4-2.2zM16 10.7V18m-2.5 0h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Toast</button>
+    </div>
+    <button id="leave" class="leave">Leave</button>
+  </div>
+</aside>
+
+<div id="tabletHud" class="hud">
+      <div class="t-top"><span class="live"><i></i>Live</span></div>
+      <div class="t-cap" id="tCap"></div>
+      <div class="t-self"><svg viewBox="0 0 60 80"><rect width="60" height="80" fill="#cdbfb0"/><circle cx="30" cy="34" r="14" fill="#d9a88c"/><path d="M15 30c0-12 8-17 15-17s15 5 15 17c-3-6-8-8-15-8s-12 2-15 8z" fill="#c9c4c0"/><circle cx="30" cy="12" r="6" fill="#c9c4c0"/><circle cx="25" cy="35" r="3.2" fill="none" stroke="#5a4a42" stroke-width="1.2"/><circle cx="35" cy="35" r="3.2" fill="none" stroke="#5a4a42" stroke-width="1.2"/><path d="M26 42q4 3 8 0" stroke="#7a4a40" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M6 80c2-16 12-22 24-22s22 6 24 22z" fill="#a993c4"/></svg></div>
+      <div class="t-hint" id="tHint">Drag to look around</div>
+      <div class="t-overlay" id="tLock">
+        <div class="lock-time" id="lockTime">6:42</div>
+      </div>
+      <div class="t-overlay hidden" id="tCall">
+        <div class="call-avatars"><span style="--c:#c8765a">D</span><span style="--c:#8fa98a">M</span><span style="--c:#e2b64c">A</span><span style="--c:#4d6185">L</span></div>
+        <div class="call-title">Dinner is ready</div>
+        <button id="join" class="btn join"><svg viewBox="0 0 24 24"><path d="M15 10l5-3v10l-5-3v3H3V7h12z"/></svg>Join</button>
+      </div>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
