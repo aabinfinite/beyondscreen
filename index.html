@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BeyondScreen · A seat at the table</title>
+<title>BeyondScreen</title>
 <meta name="description" content="An interactive Sunday dinner. Grandma Rosa joins from across town through BeyondScreen, a small table robot that holds her phone, turns to whoever is talking, raises a hand and joins the toast.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">
 { "imports": {
@@ -19,30 +19,46 @@
 <body>
 <canvas id="gl"></canvas>
 
-<div id="loader">
-  <div class="loader-inner">
-    <div class="brand-lg">BeyondScreen</div>
-    <div class="loader-sub">Setting the table…</div>
-    <div class="bar"><i id="loadbar"></i></div>
-  </div>
+<div id="loader" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100">
+  <div class="ld-row"><div class="ld-name">BeyondScreen</div><div class="ld-pct" id="ldPct">0</div></div>
+  <div class="ld-track"><div class="ld-fill" id="ldFill"></div></div>
+  <div class="ld-err">This didn't load. Reload the page to try again.</div>
 </div>
+<script>
+/* Loader: runs fast to the low nineties, then creeps and holds just short of the end
+   until the scene reports ready, then finishes and fades. */
+(function () {
+  var el = document.getElementById('loader'), fill = document.getElementById('ldFill'), pct = document.getElementById('ldPct');
+  var t0 = performance.now(), p = 0, ready = false, finished = false;
+  function draw() {
+    var v = Math.floor(p * 100);
+    fill.style.width = (p * 100).toFixed(2) + '%';
+    pct.textContent = v;
+    el.setAttribute('aria-valuenow', v);
+  }
+  function tick(now) {
+    var t = (now - t0) / 1000;
+    var target = ready ? 1 : Math.min(0.97, 0.9 * (1 - Math.exp(-t / 0.45)) + 0.07 * (1 - Math.exp(-t / 8)));
+    p += (target - p) * (ready ? 0.18 : 0.35);
+    if (ready && p > 0.995) { p = 1; draw(); finished = true; setTimeout(function () { el.classList.add('done'); }, 220); return; }
+    draw();
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  window.__loaderDone = function () { ready = true; };
+  window.__loaderFail = function () { el.classList.add('failed'); };
+})();
+</script>
 
 <header id="top">
-  <div class="brand">
-    <span class="logo-dot"></span>
-    <div>
-      <div class="brand-name">BeyondScreen</div>
-    </div>
-  </div>
-  <div class="top-actions">
+  <div class="brand">BeyondScreen</div>
     <button id="playStory" class="btn primary"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Play the story</span></button>
     <div class="seg" id="views">
       <button data-view="table" class="on">Table</button>
       <button data-view="seat">Rosa's seat</button>
       <button data-view="robot">Close-up</button>
     </div>
-    <button id="mute" class="btn icon" title="Sound"><svg viewBox="0 0 24 24" id="muteIcon"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-  </div>
+    <button id="mute" class="btn icon" title="Sound" aria-label="Sound on or off"><svg viewBox="0 0 24 24" id="muteIcon"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
 </header>
 
 <div id="labels"></div>
@@ -52,11 +68,11 @@
 <!-- Bottom-left: across town + family phone -->
 <section id="dock">
   <div class="card room-card">
-    <div class="card-h"><span class="pin"></span>Rosa, at home</div>
+    <h2 class="card-h">Rosa, at home</h2>
     <div class="hole" id="roomHole"></div>
   </div>
   <div class="card family-card">
-    <div class="card-h"><span class="pin sage"></span>Family's phone</div>
+    <h2 class="card-h">The family's phone</h2>
     <div class="fam-body">
       <button id="ready" class="btn big sage">We're ready</button>
       <button id="cake" class="btn big ghost" disabled>Bring out the cake</button>
@@ -66,16 +82,14 @@
 
 <!-- Right: Rosa's tablet -->
 <aside id="panel">
-  <div class="panel-h">
-    <div class="eyebrow">Rosa's tablet</div>
-  </div>
-  <div class="tablet">
+  <h1 class="panel-h">Rosa's tablet</h1>
+  <div class="tablet" data-ui>
     <div class="hole" id="tabletHole"></div>
   </div>
 
   <div class="ctrl" id="ctrl">
     <div class="ctrl-row">
-      <div class="ctrl-label">Look at</div>
+      <h2 class="ctrl-label">Look at</h2>
       <div class="faces" id="faces">
         <button data-look="Daniel" style="--c:#c8765a"><b>D</b><span>Daniel</span></button>
         <button data-look="Mira" style="--c:#8fa98a"><b>M</b><span>Mira</span></button>
@@ -94,7 +108,7 @@
   </div>
 </aside>
 
-<div id="tabletHud" class="hud">
+<div id="tabletHud" class="hud" data-ui>
       <div class="t-top"><span class="live"><i></i>Live</span></div>
       <div class="t-cap" id="tCap"></div>
       <div class="t-self"><svg viewBox="0 0 60 80"><rect width="60" height="80" fill="#cdbfb0"/><circle cx="30" cy="34" r="14" fill="#d9a88c"/><path d="M15 30c0-12 8-17 15-17s15 5 15 17c-3-6-8-8-15-8s-12 2-15 8z" fill="#c9c4c0"/><circle cx="30" cy="12" r="6" fill="#c9c4c0"/><circle cx="25" cy="35" r="3.2" fill="none" stroke="#5a4a42" stroke-width="1.2"/><circle cx="35" cy="35" r="3.2" fill="none" stroke="#5a4a42" stroke-width="1.2"/><path d="M26 42q4 3 8 0" stroke="#7a4a40" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M6 80c2-16 12-22 24-22s22 6 24 22z" fill="#a993c4"/></svg></div>

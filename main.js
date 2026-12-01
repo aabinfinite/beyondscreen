@@ -77,7 +77,6 @@ composer.addPass(finish);
 
 // ---------------------------------------------------------------- loading
 const manager = new THREE.LoadingManager();
-manager.onProgress = (_u, l, t) => { $('#loadbar').style.width = `${Math.round((l / t) * 100)}%`; };
 const loader = new GLTFLoader(manager);
 const loadGLB = (url) => new Promise((res, rej) => loader.load(url, res, undefined, rej));
 
@@ -211,7 +210,7 @@ async function init() {
   layout();
   setView('table', true);
   renderer.compile(scene, camera);
-  $('#loader').classList.add('done');
+  if (window.__loaderDone) window.__loaderDone(); else $('#loader').classList.add('done');
   last = performance.now();
   requestAnimationFrame(frame);
   if (QUERY.get('state') === 'live') { ready(); setTimeout(join, 200); }
@@ -784,5 +783,5 @@ function frame(now) {
 
 init().catch((e) => {
   console.error(e);
-  $('.loader-sub').textContent = 'Something went wrong loading the scene. Please reload.';
+  if (window.__loaderFail) window.__loaderFail();
 });
