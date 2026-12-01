@@ -5,7 +5,7 @@
 > **This is the most important file in this repository.** It is the latest, approved, final cut of the BeyondScreen film: the one to watch, submit and share.
 > If you see any other video version anywhere else, this one replaces it.
 
-**[▶ Watch / download the final video](FINAL_VIDEO/BeyondScreen_FINAL.mp4)** · 43 s · 1920×1080 · Chopin Nocturne Op. 9 No. 2 version
+**[▶ Watch / download the final video](FINAL_VIDEO/BeyondScreen_FINAL.mp4)** · 46 s · 1920×1080 · Chopin Nocturne Op. 9 No. 2 version
 
 ---
 
@@ -20,3 +20,7 @@
 ## The rest of this repo
 
 The interactive dinner-table website: open `index.html`, or visit this repo's GitHub Pages site.
+
+## How it was made
+
+A concept film made with generative AI, referenced from real 3D models of the BeyondScreen robot and candle. Video: Seedance 2.5 on Higgsfield. Voice: ElevenLabs.
