@@ -8,6 +8,8 @@ BeyondScreen is a tabletop telepresence robot concept designed for the [2026–2
 
 **[Try the 3D demo](https://aabinfinite.github.io/beyondscreen/)** · [Watch the video](https://www.youtube.com/watch?v=TGskWqGYyWw)
 
+![BeyondScreen tabletop robot with a raised hand and the invitation candle](docs/assembled.png)
+
 ## Try Sunday dinner
 
 Choose **Play the story** for a guided tour, or explore the scene yourself.
@@ -16,6 +18,14 @@ Choose **Play the story** for a guided tour, or explore the scene yourself.
 2. Select **Join** on her tablet. Choose a family member to turn the robot toward them.
 3. Raise a hand, wave, or nod. Bring out the cake and join the toast.
 4. Switch between Rosa’s seat and the table view to see how each gesture looks to the family.
+
+## Hardware
+
+[Download the two-page hardware overview](docs/hardware.pdf)
+
+![Robot components showing the phone clamp, belt-driven tilt, gesture arm and rotating base](docs/robot.png)
+
+![Candle components showing the translucent shell, LED, ESP32-C3 board and tray](docs/candle.png)
 
 ## How it works
 
