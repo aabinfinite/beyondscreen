@@ -6,6 +6,8 @@ When a family props a phone against a glass at dinner, the person on the call se
 
 BeyondScreen is a tabletop telepresence robot concept designed for the [2026–27 Stanford Center on Longevity Design Challenge](https://longevity.stanford.edu/design-challenge/). It explores how a remote guest can direct their own attention and signal when they want to speak.
 
+[Watch the video](https://www.youtube.com/watch?v=TGskWqGYyWw)
+
 ## Try Sunday dinner
 
 Choose **Play the story** for a guided tour, or explore the scene yourself.
